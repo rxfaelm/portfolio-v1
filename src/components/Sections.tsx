@@ -1,8 +1,12 @@
 import { Globe, Rocket, UtensilsCrossed, UserRound, FolderOpen, Settings2, Palette, Smartphone, Search, MessageCircle, Gauge, Target } from 'lucide-react'
 
 const SERVICES = [
-  [Globe, 'Sites institucionais'], [Rocket, 'Landing pages'], [UtensilsCrossed, 'Sites para restaurantes e estabelecimentos'],
-  [UserRound, 'Sites para profissionais e prestadores de serviços'], [FolderOpen, 'Portfólios profissionais'], [Settings2, 'Sistemas e funcionalidades personalizadas'],
+  [Globe, 'Sites institucionais', 'Apresente sua empresa e deixe seus serviços fáceis de encontrar.'],
+  [Rocket, 'Landing pages', 'Dê a cada campanha uma página que facilite o próximo passo do cliente.'],
+  [UtensilsCrossed, 'Sites para restaurantes e estabelecimentos', 'Mostre o cardápio, o endereço e as opções de pedido no celular.'],
+  [UserRound, 'Sites para profissionais e prestadores de serviços', 'Explique como você trabalha e facilite pedidos de orçamento.'],
+  [FolderOpen, 'Portfólios profissionais', 'Mostre seus melhores trabalhos com espaço para explicar cada projeto.'],
+  [Settings2, 'Sistemas e funcionalidades personalizadas', 'Organize agendamentos, pedidos e outras tarefas em um sistema feito para a sua rotina.'],
 ] as const
 const EDGES = [
   [Palette, 'Design personalizado', 'Identidade visual pensada para o seu negócio, sem modelos prontos.'],
@@ -31,10 +35,13 @@ export function Services() {
       <div className="mx-auto max-w-7xl px-5 lg:px-10">
         <h2 id="t-serv" className="font-display text-4xl font-extrabold tracking-tight sm:text-5xl">O que posso desenvolver</h2>
         <ul className="mt-12 divide-y divide-paper/10 border-t border-paper/10">
-          {SERVICES.map(([Icon, t]) => (
-            <li key={t} className="group flex items-center gap-5 py-5 transition duration-300 hover:pl-3">
+          {SERVICES.map(([Icon, t, benefit]) => (
+            <li key={t} className="flex items-start gap-4 py-5">
               <Icon className="shrink-0 text-cobalt" size={22} aria-hidden />
-              <span className="font-display text-xl sm:text-3xl">{t}</span>
+              <div>
+                <h3 className="font-display text-xl font-semibold sm:text-2xl">{t}</h3>
+                <p className="mt-1 max-w-[65ch] text-mute">{benefit}</p>
+              </div>
             </li>
           ))}
         </ul>
@@ -56,6 +63,19 @@ export function Edges() {
           </div>
         ))}
       </dl>
+    </section>
+  )
+}
+
+export function Process() {
+  return (
+    <section aria-labelledby="t-processo" className="mx-auto max-w-7xl px-5 pb-20 lg:px-10">
+      <h2 id="t-processo" className="font-display text-4xl font-extrabold tracking-tight sm:text-5xl">Como o site sai do papel</h2>
+      <ol className="mt-8 grid list-decimal gap-6 border-t border-paper/15 pl-6 pt-6 marker:font-semibold marker:text-cobalt md:grid-cols-3 md:gap-10">
+        <li><h3 className="font-display text-xl font-semibold">Conversa inicial</h3><p className="mt-1 text-mute">Você conta o que precisa e combinamos o que o site vai entregar.</p></li>
+        <li><h3 className="font-display text-xl font-semibold">Design e desenvolvimento</h3><p className="mt-1 text-mute">Você acompanha a proposta visual e revisa o site antes de publicar.</p></li>
+        <li><h3 className="font-display text-xl font-semibold">Publicação</h3><p className="mt-1 text-mute">Confiro a navegação, os links e o contato antes de colocar o site no ar.</p></li>
+      </ol>
     </section>
   )
 }

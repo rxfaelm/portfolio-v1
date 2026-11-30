@@ -1,6 +1,6 @@
 // CONFIGURAÇÃO CENTRAL: edite apenas este arquivo para personalizar o portfólio.
 export const SITE = {
-  name: 'RAFAEL MELO',
+  name: 'Rafael Melo',
   role: 'Desenvolvedor web freelancer',
   // Formato internacional, sem espaços ou símbolos. Ex.: 5563999999999 (55 + DDD + número)
   whatsapp: '5563992721906',

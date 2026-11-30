@@ -8,8 +8,8 @@ export function Contact() {
       <div className="mx-auto max-w-7xl">
         <h2 id="t-cont" className="max-w-4xl font-display text-5xl font-extrabold leading-[1] tracking-tight sm:text-7xl">Seu negócio merece um site à altura.</h2>
         <p className="mt-6 max-w-lg text-lg text-paper/70">Conte o que você precisa e receba uma resposta direta pelo WhatsApp.</p>
-        <a className="btn btn-primary mt-9 !px-8 !py-4 text-lg" href={whatsappLink()} target="_blank" rel="noopener noreferrer"><MessageCircle size={20} />Vamos conversar</a>
-        <div className="mt-24 flex flex-wrap items-center justify-between gap-4 border-t border-paper/10 pt-6 text-sm text-mute">
+        <a className="btn btn-primary mt-9 !px-8 !py-4 text-lg" href={whatsappLink()} target="_blank" rel="noopener noreferrer"><MessageCircle size={20} />Chamar no WhatsApp</a>
+        <div className="mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-paper/10 pt-6 text-sm text-mute">
           <p>© {new Date().getFullYear()} {SITE.name}</p>
           <ul className="flex gap-5">{socials.filter(s => s[2]).map(([Icon, l, h]) => <li key={l}><a href={h} target="_blank" rel="noopener noreferrer" aria-label={l} className="hover:text-cobalt"><Icon size={18} /></a></li>)}</ul>
         </div>
@@ -21,8 +21,8 @@ export function Contact() {
 export function FloatingWhatsApp() {
   return (
     <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" aria-label="Falar pelo WhatsApp"
-      className="fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-ink shadow-xl transition hover:scale-110">
-      <MessageCircle size={26} />
+      className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-40 flex size-12 items-center justify-center rounded-full border border-paper/20 bg-ink2 text-paper shadow-lg transition-colors hover:bg-cobalt hover:text-ink md:hidden">
+      <MessageCircle size={22} />
     </a>
   )
 }

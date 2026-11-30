@@ -1,21 +1,23 @@
 import { useEffect, useRef, useState } from 'react'
+import { Maximize2 } from 'lucide-react'
 import type { Project } from '../data/projects'
 
 type Props = { project: Project; mode?: 'desktop' | 'phone'; onOpen?: () => void; interactive?: boolean; className?: string }
 
-/** Prévia real do site (iframe escalado). O fundo usa a cor do próprio projeto enquanto carrega. */
 export default function Frame({ project, mode = 'desktop', onOpen, interactive, className = '' }: Props) {
   const box = useRef<HTMLDivElement>(null)
   const [scale, setScale] = useState(0.4)
-  const w = mode === 'phone' ? 390 : 1440
-  const h = mode === 'phone' ? 844 : 900
+  const [live, setLive] = useState(false)
+  const phone = mode === 'phone'
+  const w = phone ? 390 : 1200
+  const h = phone ? 844 : 750
   useEffect(() => {
     const el = box.current
-    if (!el) return
+    if (!live || !el) return
     const ro = new ResizeObserver(() => setScale(el.clientWidth / w))
     ro.observe(el); setScale(el.clientWidth / w)
     return () => ro.disconnect()
-  }, [w])
+  }, [live, w])
   const host = new URL(project.url).host
   return (
     <figure className={`group relative overflow-hidden border border-paper/15 bg-ink2 shadow-2xl shadow-black/50 ${mode === 'phone' ? 'rounded-[2rem] p-2' : 'rounded-xl'} ${className}`}>
@@ -26,15 +28,33 @@ export default function Frame({ project, mode = 'desktop', onOpen, interactive, 
         </div>
       )}
       <div ref={box} className={`relative overflow-hidden ${mode === 'phone' ? 'rounded-[1.5rem]' : ''}`} style={{ aspectRatio: `${w} / ${h}`, background: project.accent }}>
-        <iframe src={project.url} title={`Prévia do site ${project.name}`} loading="lazy" tabIndex={-1}
-          className="absolute left-0 top-0 origin-top-left border-0" style={{ width: w, height: h, transform: `scale(${scale})`, pointerEvents: interactive ? 'auto' : 'none' }} />
+        {live ? (
+          <iframe src={project.url} title={`Prévia interativa de ${project.name}`}
+            className="absolute left-0 top-0 origin-top-left border-0" style={{ width: w, height: h, transform: `scale(${scale})` }} />
+        ) : (
+          <picture>
+            {interactive && project.id === 'blackjack' && <source media="(max-width: 639px)" srcSet="/blackjack-640.webp" />}
+            <img src={`/${project.id}${phone ? '-mobile' : ''}.webp`} alt={`Página inicial de ${project.name}${phone ? ' no celular' : ''}`}
+              width={w} height={h} loading={interactive ? 'eager' : 'lazy'} fetchPriority={interactive ? 'high' : 'auto'}
+              decoding={interactive ? 'auto' : 'async'} className="h-full w-full object-cover" />
+          </picture>
+        )}
         {onOpen && (
           <button onClick={onOpen} aria-label={`Abrir prévia ampliada de ${project.name}`}
-            className="absolute inset-0 flex items-end justify-center bg-gradient-to-t from-black/60 to-transparent pb-5 opacity-0 transition duration-300 group-hover:opacity-100 focus-visible:opacity-100">
-            <span className="rounded-full bg-paper px-4 py-2 text-sm font-semibold text-ink">Explorar ao vivo</span>
+            className="absolute inset-0 transition-colors hover:bg-black/15 focus-visible:-outline-offset-4 focus-visible:outline-paper">
+            <Maximize2 aria-hidden="true" size={18} className="absolute bottom-3 right-3 box-content rounded-lg bg-ink p-2 text-paper" />
           </button>
         )}
       </div>
+      {interactive && (
+        <figcaption className="flex items-center justify-between gap-3 px-4 py-2 text-sm text-mute">
+          <span className="truncate">{project.segment}</span>
+          <button type="button" onClick={() => setLive(!live)}
+            className="shrink-0 rounded px-2 py-2 font-semibold text-paper hover:underline">
+            {live ? 'Voltar à imagem' : 'Testar prévia ao vivo'}
+          </button>
+        </figcaption>
+      )}
     </figure>
   )
 }
