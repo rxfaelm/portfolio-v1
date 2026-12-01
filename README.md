@@ -1,6 +1,6 @@
 # Portfólio de desenvolvimento web
 
-React + TypeScript + Vite + Tailwind CSS + Lucide.
+React + TypeScript + Vite + Tailwind CSS + Motion + React Bits (Aurora, SpotlightCard, CountUp, ShinyText, Magnet, ClickSpark).
 
 ## 1. Configure seus dados
 Edite `src/config/site.ts`:

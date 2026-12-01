@@ -1,69 +1,40 @@
 @tailwind base; @tailwind components; @tailwind utilities;
-@font-face {
-  font-family: "Bricolage Grotesque";
-  src: url("/fonts/bricolagegrotesque.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 400 800;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Inter Tight";
-  src: url("/fonts/intertight.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 400 600;
-  font-display: swap;
-}
+@font-face { font-family: "Inter Tight"; src: url("/fonts/intertight.woff2") format("woff2"); font-style: normal; font-weight: 400 600; font-display: swap; }
 :root {
-  --color-bg: 12 14 20;
-  --color-surface: 22 26 40;
-  --color-text: 245 241 234;
-  --color-muted: 166 173 193;
-  --color-accent: 157 175 255;
-  --color-secondary: 217 181 145;
-  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --color-bg: 14 17 21;
+  --color-surface: 24 28 34;
+  --color-text: 236 238 241;
+  --color-muted: 150 157 168;
+  --color-accent: 205 210 219;
+  --color-secondary: 160 167 178;
+  --font-display: "Anton", "Impact", sans-serif;
   --font-sans: "Inter Tight", system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
   --ease-out: cubic-bezier(.23, 1, .32, 1);
 }
-html { scroll-behavior: smooth; scroll-padding-top: 5rem; background: rgb(var(--color-bg)); }
-body { @apply bg-ink text-paper font-sans antialiased; }
-:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
-.hero-atmosphere { background: radial-gradient(ellipse at 75% 40%, rgb(var(--color-accent) / .15), transparent 66%); }
-.portfolio-hero {
-  background: radial-gradient(ellipse at 15% 8%, rgb(var(--color-accent) / .19), transparent 55%);
-}
-.portfolio-showcase {
-  background: linear-gradient(145deg, rgb(var(--color-accent) / .12), rgb(var(--color-surface)));
-  box-shadow: 0 24px 65px rgb(0 0 0 / .3), inset 0 1px rgb(var(--color-text) / .08);
-}
-.portfolio-project-choice {
-  transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease;
-}
-.portfolio-project-choice:hover { color: rgb(var(--color-text)); }
-.portfolio-project-choice[aria-pressed="true"] {
-  color: rgb(var(--color-text));
-  background: rgb(var(--color-accent) / .14);
-  border-color: rgb(var(--color-accent) / .5);
-}
-.btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3.5 font-semibold transition duration-150 active:scale-[.98]; }
-.btn-primary { @apply bg-cobalt text-ink hover:bg-paper; }
-.btn-primary:focus-visible { outline-color: rgb(var(--color-accent)); }
-.bg-paper .btn-primary:focus-visible { outline-color: rgb(var(--color-bg)); }
-.btn-ghost { @apply border border-paper/25 hover:border-cobalt hover:text-cobalt; }
-.magnetic-content { transition: transform 220ms var(--ease-out); }
-.motion-footer {
-  background: radial-gradient(ellipse at 22% 0%, rgb(var(--color-accent) / .13), transparent 66%);
-}
-.motion-footer::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-image:
-    linear-gradient(to right, rgb(var(--color-accent) / .08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(var(--color-accent) / .08) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(ellipse at top, black, transparent 72%);
-}
-@media (prefers-reduced-motion: reduce) { .magnetic-content { transform: none !important; } }
+html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; background: rgb(var(--color-bg)); }
+body { @apply bg-ink text-paper font-sans antialiased; background-image: linear-gradient(180deg, #181c22 0%, #0e1115 700px); }
+:focus-visible { outline: 2px solid rgb(var(--color-accent)); outline-offset: 3px; }
+::selection { background: rgb(var(--color-accent) / .3); }
+
+/* Texto metálico (display) */
+.metal { background: linear-gradient(180deg, #fff 0%, #cfd3da 45%, #7d8591 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.label { @apply text-[11px] font-medium uppercase tracking-[.22em] text-mute; }
+.h-display { @apply font-display uppercase leading-[.92] tracking-[-.01em]; }
+
+/* Painel de vidro */
+.panel { @apply relative rounded-2xl border border-paper/10 bg-paper/[.035] ; box-shadow: inset 0 1px rgb(255 255 255 / .05), 0 8px 24px rgb(0 0 0 / .18); }
+
+/* Botões */
+.btn { @apply inline-flex items-center justify-center gap-2 px-6 py-3.5 text-xs font-semibold uppercase tracking-[.16em] transition duration-200 active:scale-[.98]; }
+.btn-primary { background: linear-gradient(135deg, #f2f4f7, #aab0ba 55%, #e4e7ec); @apply text-ink hover:brightness-110; border-radius: .5rem; }
+.btn-ghost { @apply rounded-lg border border-paper/20 text-paper hover:border-paper/50 hover:bg-paper/5; }
+.pill { @apply inline-flex items-center gap-2 rounded-full border border-paper/20 bg-paper/10 px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[.16em] transition hover:bg-paper/20; }
+
+/* Faixa metálica do CTA */
+.cta-metal { background: linear-gradient(115deg, #8d939d 0%, #e9ecf0 22%, #5a616c 42%, #1a1e25 62%, #15181e 100%); }
+.hero-arc { position: absolute; border: 1px solid rgb(var(--color-text) / .16); border-radius: 9999px; pointer-events: none; }
+.sheen { position: relative; overflow: hidden; }
+.sheen::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, rgb(255 255 255 / .09) 50%, transparent 60%); transform: translateX(-100%); transition: transform .9s var(--ease-out); pointer-events: none; }
+.sheen:hover::after { transform: translateX(100%); }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
