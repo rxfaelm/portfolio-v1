@@ -2,9 +2,9 @@ import { useEffect, useRef, useState } from 'react'
 import { Maximize2 } from 'lucide-react'
 import type { Project } from '../data/projects'
 
-type Props = { project: Project; mode?: 'desktop' | 'phone'; onOpen?: () => void; interactive?: boolean; className?: string }
+type Props = { project: Project; mode?: 'desktop' | 'phone'; onOpen?: () => void; interactive?: boolean; animatePreview?: boolean; className?: string }
 
-export default function Frame({ project, mode = 'desktop', onOpen, interactive, className = '' }: Props) {
+export default function Frame({ project, mode = 'desktop', onOpen, interactive, animatePreview, className = '' }: Props) {
   const box = useRef<HTMLDivElement>(null)
   const [scale, setScale] = useState(0.4)
   const [live, setLive] = useState(false)
@@ -36,7 +36,12 @@ export default function Frame({ project, mode = 'desktop', onOpen, interactive, 
             {interactive && project.id === 'blackjack' && <source media="(max-width: 639px)" srcSet="/blackjack-640.webp" />}
             <img src={`/${project.id}${phone ? '-mobile' : ''}.webp`} alt={`Página inicial de ${project.name}${phone ? ' no celular' : ''}`}
               width={w} height={h} loading={interactive ? 'eager' : 'lazy'} fetchPriority={interactive ? 'high' : 'auto'}
-              decoding={interactive ? 'auto' : 'async'} className="h-full w-full object-cover" />
+              decoding={interactive ? 'auto' : 'async'} className="h-full w-full object-cover"
+              onLoad={animatePreview ? ({ currentTarget }) => {
+                if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+                  currentTarget.animate([{ opacity: 0.76 }, { opacity: 1 }], { duration: 220, easing: 'ease-out' })
+                }
+              } : undefined} />
           </picture>
         )}
         {onOpen && (

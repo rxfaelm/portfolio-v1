@@ -22,14 +22,48 @@
   --color-secondary: 217 181 145;
   --font-display: "Bricolage Grotesque", system-ui, sans-serif;
   --font-sans: "Inter Tight", system-ui, sans-serif;
+  --ease-out: cubic-bezier(.23, 1, .32, 1);
 }
 html { scroll-behavior: smooth; scroll-padding-top: 5rem; background: rgb(var(--color-bg)); }
 body { @apply bg-ink text-paper font-sans antialiased; }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .hero-atmosphere { background: radial-gradient(ellipse at 75% 40%, rgb(var(--color-accent) / .15), transparent 66%); }
+.portfolio-hero {
+  background: radial-gradient(ellipse at 15% 8%, rgb(var(--color-accent) / .19), transparent 55%);
+}
+.portfolio-showcase {
+  background: linear-gradient(145deg, rgb(var(--color-accent) / .12), rgb(var(--color-surface)));
+  box-shadow: 0 24px 65px rgb(0 0 0 / .3), inset 0 1px rgb(var(--color-text) / .08);
+}
+.portfolio-project-choice {
+  transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease;
+}
+.portfolio-project-choice:hover { color: rgb(var(--color-text)); }
+.portfolio-project-choice[aria-pressed="true"] {
+  color: rgb(var(--color-text));
+  background: rgb(var(--color-accent) / .14);
+  border-color: rgb(var(--color-accent) / .5);
+}
 .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3.5 font-semibold transition duration-150 active:scale-[.98]; }
 .btn-primary { @apply bg-cobalt text-ink hover:bg-paper; }
 .btn-primary:focus-visible { outline-color: rgb(var(--color-accent)); }
 .bg-paper .btn-primary:focus-visible { outline-color: rgb(var(--color-bg)); }
 .btn-ghost { @apply border border-paper/25 hover:border-cobalt hover:text-cobalt; }
+.magnetic-content { transition: transform 220ms var(--ease-out); }
+.motion-footer {
+  background: radial-gradient(ellipse at 22% 0%, rgb(var(--color-accent) / .13), transparent 66%);
+}
+.motion-footer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgb(var(--color-accent) / .08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(var(--color-accent) / .08) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at top, black, transparent 72%);
+}
+@media (prefers-reduced-motion: reduce) { .magnetic-content { transform: none !important; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
